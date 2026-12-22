@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMARTPOINT — Магазин техники</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f3f6fa;
+color:#172033
+}
+header{
+background:#10243b;
+color:white;
+padding:18px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px
+}
+.logo{font-size:27px;color:#20d6b0;font-weight:bold}
+.header-info{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.header-info span{font-size:14px}
+.header-info a{color:white;text-decoration:none;font-weight:bold}
+.header-info a:hover{color:#20d6b0}
+.hero{
+background:linear-gradient(120deg,#10243b,#087c80);
+color:white;
+padding:45px 15px;
+text-align:center
+}
+.hero h1{font-size:35px;margin-bottom:10px}
+.hero p{margin:5px 0;opacity:0.9}
+.container{max-width:1250px;margin:auto;padding:20px}
+h2{margin-top:15px}
+.categories{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin:20px 0
+}
+.categories button{
+background:#10243b;
+color:white;
+padding:13px 18px;
+font-weight:bold;
+border-radius:8px;
+border:none;
+cursor:pointer;
+transition:background 0.2s
+}
+.categories button:hover{background:#183659}
+.categories button.active{background:#08a58d}
+.search{
+width:100%;
+padding:15px;
+border:1px solid #ddd;
+border-radius:9px;
+font-size:16px;
+margin-bottom:10px
+}
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+gap:18px;
+margin-top:22px
+}
+.product{
+background:white;
+border-radius:12px;
+padding:16px;
+box-shadow:0 3px 12px #0001;
+display:flex;
+flex-direction:column;
+justify-content:space-between
+}
+.photo{
+height:160px;
+background:#ffffff;
+border-radius:9px;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+margin-bottom:12px;
+border:1px solid #eef2f6;
+padding:6px
+}
+.photo img{
+max-width:100%;
+max-height:100%;
+object-fit:contain
+}
+.photo .fallback-emoji{
+font-size:60px
+}
+.product h3{min-height:40px;margin:10px 0 5px 0;font-size:16px}
+.product-cat{font-size:13px;color:#777;margin-bottom:8px}
+.price{font-size:20px;color:#087c80;font-weight:bold;margin-bottom:8px}
+.status{font-weight:bold;margin:6px 0 12px;font-size:14px}
+.available{color:green}
+.sold{color:red}
+.order{color:#d17a00}
+.card-actions{
+display:flex;
+flex-direction:column;
+gap:8px
+}
+.btn-buy{
+width:100%;
+border:0;
+padding:11px 14px;
+border-radius:8px;
+background:#08a58d;
+color:white;
+cursor:pointer;
+font-weight:bold;
+transition:opacity 0.2s
+}
+.btn-wa-card{
+width:100%;
+border:0;
+padding:10px 14px;
+border-radius:8px;
+background:#1fa855;
+color:white;
+cursor:pointer;
+font-weight:bold;
+font-size:14px;
+transition:opacity 0.2s
+}
+.btn-info{
+width:100%;
+border:0;
+padding:9px 14px;
+border-radius:8px;
+background:#10243b;
+color:white;
+cursor:pointer;
+font-size:13px;
+transition:opacity 0.2s
+}
+.card-actions button:hover{opacity:.88}
+.admin{
+background:white;
+padding:22px;
+border-radius:12px;
+margin-top:35px
+}
+.admin-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:8px
+}
+input,select,textarea{
+width:100%;
+padding:12px;
+border:1px solid #ddd;
+border-radius:8px;
+margin:5px 0;
+font-family:Arial,sans-serif
+}
+.manage-item{
+border-bottom:1px solid #ddd;
+padding:12px 0;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:10px
+}
+
+/* Плавающие кнопки в правом нижнем углу */
+.floating-actions{
+position:fixed;
+right:22px;
+bottom:22px;
+display:flex;
+flex-direction:column;
+gap:12px;
+z-index:1000
+}
+#waButton{
+border-radius:50%;
+width:65px;
+height:65px;
+font-size:20px;
+font-weight:bold;
+background:#25d366;
+border:none;
+color:white;
+box-shadow:0 4px 16px #0004;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center
+}
+#chatButton{
+border-radius:50%;
+width:65px;
+height:65px;
+font-size:27px;
+background:#087c80;
+border:none;
+color:white;
+box-shadow:0 4px 16px #0004;
+cursor:pointer
+}
+
+/* Окно быстрой отправки в WhatsApp */
+.wa-box{
+display:none;
+position:fixed;
+right:22px;
+bottom:175px;
+width:350px;
+max-width:calc(100% - 44px);
+background:white;
+border-radius:15px;
+box-shadow:0 8px 28px #0003;
+overflow:hidden;
+z-index:1002
+}
+.wa-head{
+background:#075e54;
+color:white;
+padding:14px 16px;
+font-weight:bold;
+display:flex;
+justify-content:space-between;
+align-items:center
+}
+.wa-body{padding:14px}
+.wa-send{
+width:100%;
+border:0;
+padding:12px;
+border-radius:8px;
+background:#25d366;
+color:white;
+font-weight:bold;
+font-size:15px;
+cursor:pointer;
+margin-top:8px;
+display:block;
+text-align:center;
+text-decoration:none
+}
+.wa-direct-link{
+display:block;
+text-align:center;
+margin-top:8px;
+font-size:13px;
+color:#075e54;
+font-weight:bold;
+text-decoration:none
+}
+
+/* Чат-бот */
+.chat{
+display:none;
+position:fixed;
+right:100px;
+bottom:22px;
+width:350px;
+max-width:calc(100% - 40px);
+height:460px;
+background:white;
+border-radius:15px;
+box-shadow:0 5px 25px #0003;
+overflow:hidden;
+z-index:1001
+}
+.chat-head{
+background:#10243b;
+color:white;
+padding:15px;
+font-weight:bold;
+display:flex;
+justify-content:space-between;
+align-items:center
+}
+.messages{
+height:340px;
+padding:12px;
+overflow-y:auto;
+background:#f4f7fa
+}
+.msg{
+padding:11px;
+border-radius:10px;
+margin:8px 0;
+max-width:90%;
+font-size:14px;
+white-space:pre-wrap
+}
+.bot{background:#e1f5f1}
+.user{background:#dce9ff;margin-left:auto}
+.chat-input{display:flex;padding:8px;gap:5px}
+.chat-input input{margin:0;min-width:0}
+.chat-input button{margin:0;border:none;background:#087c80;color:white;border-radius:8px;padding:10px 15px;cursor:pointer}
+
+/* Модальное окно заказа/покупки */
+.modal-backdrop{
+display:none;
+position:fixed;
+inset:0;
+background:#0007;
+align-items:center;
+justify-content:center;
+padding:16px;
+z-index:2000
+}
+.modal{
+background:white;
+width:100%;
+max-width:440px;
+border-radius:14px;
+padding:22px;
+box-shadow:0 10px 35px #0004
+}
+.modal-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:12px
+}
+.modal-product{
+background:#f3f6fa;
+padding:12px;
+border-radius:9px;
+margin-bottom:12px;
+font-size:14px
+}
+.modal-note{
+font-size:12px;
+color:#555;
+margin-top:8px
+}
+
+footer{
+text-align:center;
+padding:30px;
+background:#10243b;
+color:white;
+margin-top:40px
+}
+.empty{text-align:center;color:#777;padding:30px}
+@media(max-width:600px){
+.hero h1{font-size:25px}
+header{justify-content:center}
+.header-info{justify-content:center}
+.categories button{flex:1 1 40%}
+.chat{right:20px;bottom:175px;height:400px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">SMARTPOINT</div>
+<div class="header-info">
+<span>🕘 Время работы: 09:00 – 18:00</span>
+<span>📞 <a href="tel:87472759413">87472759413</a></span>
+</div>
+</header>
+
+<section class="hero">
+<h1>SMARTPOINT — Магазин компьютерной техники</h1>
+<p>Компьютеры, мониторы, комплектующие, принтеры и расходные материалы</p>
+<p>Качество • Доступные цены • Гарантия</p>
+</section>
+
+<div class="container">
+
+<h2>Категории товаров</h2>
+
+<div class="categories" id="categories">
+<button type="button" class="active" data-cat="Все">Все товары</button>
+<button type="button" data-cat="Принтеры">🖨️ Принтеры</button>
+<button type="button" data-cat="Мониторы">🖥️ Мониторы</button>
+<button type="button" data-cat="Моноблоки">🖥️ Моноблоки</button>
+<button type="button" data-cat="Ноутбуки">💻 Ноутбуки</button>
+<button type="button" data-cat="HDD">💾 HDD</button>
+<button type="button" data-cat="SSD">⚡ SSD</button>
+<button type="button" data-cat="Картриджи">🖨️ Картриджи</button>
+<button type="button" data-cat="Корпуса">📦 Корпуса</button>
+<button type="button" data-cat="Мышки">🖱️ Мышки</button>
+<button type="button" data-cat="Оперативная память">🧠 Оперативная память</button>
+</div>
+
+<h2 id="catalogTitle">Все товары</h2>
+<input class="search" id="search" placeholder="Поиск по названию, модели, объёму...">
+
+<div class="products" id="products"></div>
+
+<section class="admin">
+<h2>⚙️ Управление товарами</h2>
+<p>Добавляйте товары, меняйте цены и отмечайте проданные товары.</p>
+
+<div class="admin-grid">
+<input id="name" placeholder="Название / модель товара">
+<input id="price" type="number" placeholder="Цена в тенге">
+
+<select id="category">
+<option>Принтеры</option>
+<option>Мониторы</option>
+<option>Моноблоки</option>
+<option>Ноутбуки</option>
+<option>HDD</option>
+<option>SSD</option>
+<option>Картриджи</option>
+<option>Корпуса</option>
+<option>Мышки</option>
+<option>Оперативная память</option>
+</select>
+
+<input id="img_url" placeholder="Ссылка на фото или эмодзи, например 💻">
+
+<select id="status">
+<option value="available">В наличии</option>
+<option value="sold">Продано</option>
+<option value="order">Под заказ</option>
+</select>
+</div>
+
+<button type="button" id="addProductBtn" style="margin-top:10px;border:0;padding:11px 18px;border-radius:8px;background:#087c80;color:white;cursor:pointer;font-weight:bold">Добавить товар</button>
+
+<h3>Управление наличием</h3>
+<div id="manage"></div>
+</section>
+</div>
+
+<!-- Модальное окно заказа / вопроса по товару -->
+<div class="modal-backdrop" id="orderModal">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+<div class="modal-top">
+<h3 style="margin:0" id="orderModalTitle">Заказать / Купить</h3>
+<button type="button" id="closeOrderModalBtn" style="background:#34495e;border:0;color:white;border-radius:6px;padding:6px 10px;cursor:pointer">×</button>
+</div>
+<div class="modal-product" id="orderProductInfo"></div>
+<label for="orderClientName" style="font-size:13px;font-weight:bold">Ваше имя</label>
+<input id="orderClientName" placeholder="Например, Асет">
+<label for="orderClientPhone" style="font-size:13px;font-weight:bold">Ваш телефон (необязательно)</label>
+<input id="orderClientPhone" placeholder="Например, 8701...">
+<label for="orderQuestion" style="font-size:13px;font-weight:bold">Ваш вопрос или комментарий</label>
+<textarea id="orderQuestion" rows="3" placeholder="Например: есть ли в наличии, подойдёт ли для моего ПК, нужна доставка..."></textarea>
+<button type="button" class="wa-send" id="submitOrderWaBtn">📲 Отправить в WhatsApp (87472759413)</button>
+<a class="wa-direct-link" id="orderDirectWaLink" href="https://api.whatsapp.com/send?phone=77472759413" target="_blank" rel="noopener noreferrer">Открыть WhatsApp напрямую, если окно не открылось</a>
+<div class="modal-note" id="orderSavedNote"></div>
+</div>
+</div>
+
+<!-- Быстрое окно WhatsApp в правом нижнем углу -->
+<div class="wa-box" id="waBox">
+<div class="wa-head">
+<span>💬 WhatsApp SMARTPOINT (87472759413)</span>
+<button type="button" id="closeWaBoxBtn" style="background:#05443d;border:0;color:white;cursor:pointer;padding:2px 8px;border-radius:4px">×</button>
+</div>
+<div class="wa-body">
+<label for="waProductSelect" style="font-size:13px;font-weight:bold">Выберите товар (необязательно)</label>
+<select id="waProductSelect"></select>
+<label for="waMessage" style="font-size:13px;font-weight:bold">Ваше сообщение (оперативная память и др.)</label>
+<textarea id="waMessage" rows="3" placeholder="Здравствуйте! Подскажите по оперативной памяти / товару..."></textarea>
+<button type="button" class="wa-send" id="sendFloatingWaBtn">Отправить в WhatsApp</button>
+<a class="wa-direct-link" id="floatingDirectWaLink" href="https://api.whatsapp.com/send?phone=77472759413" target="_blank" rel="noopener noreferrer">Прямая ссылка на WhatsApp</a>
+</div>
+</div>
+
+<!-- Чат-бот -->
+<div class="chat" id="chat">
+<div class="chat-head">
+<span>🤖 SMARTPOINT — Консультант</span>
+<button type="button" id="closeChatBtn" style="background:#34495e;border:none;color:white;cursor:pointer;padding:2px 8px;border-radius:4px">×</button>
+</div>
+<div class="messages" id="messages">
+<div class="msg bot">Здравствуйте! 👋
+Я консультант SMARTPOINT.
+
+Спросите меня о принтерах, ноутбуках, мониторах, HDD, SSD, картриджах, мышках и оперативной памяти.
+
+Я проверю цену и наличие!</div>
+</div>
+<div class="chat-input">
+<input id="question" placeholder="Напишите сообщение...">
+<button type="button" id="sendChatBtn">➤</button>
+</div>
+</div>
+
+<!-- Плавающие кнопки: WhatsApp и чат-бот -->
+<div class="floating-actions">
+<button type="button" id="waButton" title="Написать в WhatsApp (87472759413)">WA</button>
+<button type="button" id="chatButton" title="Чат-консультант">💬</button>
+</div>
+
+<footer>
+<h2>SMARTPOINT</h2>
+<p>Магазин компьютерной техники</p>
+<p>Время работы: ежедневно с 09:00 до 18:00</p>
+<p>Телефон: 87472759413</p>
+<a href="https://api.whatsapp.com/send?phone=77472759413" target="_blank" rel="noopener noreferrer" style="color:#20d6b0; font-weight:bold; text-decoration:none">
+Написать в WhatsApp
+</a>
+</footer>
+
+<script>
+const WHATSAPP_PHONE = "77472759413";
+const DISPLAY_PHONE = "87472759413";
+const STORAGE_KEY = "sp_products_v2";
+const ORDERS_KEY = "sp_orders_v1";
+
+const DEFAULT_PRODUCTS = [
+// ПРИНТЕРЫ
+{name:"Epson L3250",category:"Принтеры",price:85000,image:"https://avatars.mds.yandex.net/i?id=2cdb8ccfa4eac55483bb4e31ef8e751b_l-11846045-images-thumbs&n=13",status:"sold"},
+{name:"Лазерный принтер Samsung Wi-Fi",category:"Принтеры",price:68000,image:"https://avatars.mds.yandex.net/i?id=8815ef7b4cee85a1c669aaf4db5110d323dc9508-10812190-images-thumbs&n=13",status:"available"},
+{name:"HP LaserJet 1020",category:"Принтеры",price:45000,image:"https://avatars.mds.yandex.net/i?id=78a5197686d06804ff992ef04a908ff8_l-4935684-images-thumbs&n=13",status:"available"},
+{name:"Canon PIXMA G3411",category:"Принтеры",price:65000,image:"https://avatars.mds.yandex.net/i?id=92bbf9bba7d0e9209fa280d499b48806_l-3699999-images-thumbs&n=13",status:"available"},
+{name:"HP LaserJet M1132",category:"Принтеры",price:55000,image:"https://avatars.mds.yandex.net/i?id=8815ef7b4cee85a1c669aaf4db5110d323dc9508-10812190-images-thumbs&n=13",status:"order"},
+
+// МОНИТОРЫ
+{name:"Монитор Philips 22\" LED (223V)",category:"Мониторы",price:48000,image:"https://avatars.mds.yandex.net/i?id=3ba137f0815e88a3ee121376c6245c71_l-5527829-images-thumbs&n=13",status:"available"},
+
+// МОНОБЛОКИ
+{name:"Lenovo IdeaCentre AIO",category:"Моноблоки",price:220000,image:"https://avatars.mds.yandex.net/i?id=63bff3385a02ca4152adb00d9ea4e306514ad060-5467799-images-thumbs&n=13",status:"available"},
+{name:"HP All-in-One 24",category:"Моноблоки",price:250000,image:"https://avatars.mds.yandex.net/i?id=dd624922869cd30f6727b694379517fd5c510f05-4034411-images-thumbs&n=13",status:"available"},
+{name:"Acer Aspire C24",category:"Моноблоки",price:280000,image:"https://avatars.mds.yandex.net/i?id=a8f1fa03a0598c70d836e7debab058676f7de192-5860005-images-thumbs&n=13",status:"sold"},
+
+// НОУТБУКИ
+{name:"Lenovo IdeaPad 3",category:"Ноутбуки",price:180000,image:"https://avatars.mds.yandex.net/i?id=d6a4022affbaa63cd56ca5f29885dad0a0e08e54-5886141-images-thumbs&n=13",status:"available"},
+{name:"HP 250 G8",category:"Ноутбуки",price:165000,image:"https://avatars.mds.yandex.net/i?id=792bd50ddd72f7674ee67760c4a976b2c69b7d18-5481528-images-thumbs&n=13",status:"available"},
+{name:"Acer Aspire 5",category:"Ноутбуки",price:230000,image:"https://avatars.mds.yandex.net/i?id=98eae56ecf46deb91233d901b0be31012392d12d-6431007-images-thumbs&n=13",status:"order"},
+{name:"ASUS VivoBook",category:"Ноутбуки",price:210000,image:"https://avatars.mds.yandex.net/i?id=65fe36fa5bd9b9b06dcda2b3ead278864c0871c6-5171547-images-thumbs&n=13",status:"available"},
+
+// HDD
+{name:"HDD 500 GB",category:"HDD",price:8000,image:"https://avatars.mds.yandex.net/i?id=4650f9cb59f71c566c9d9f7f6ecc1f3c8be3b474-5320607-images-thumbs&n=13",status:"available"},
+{name:"HDD 1 TB",category:"HDD",price:12000,image:"https://avatars.mds.yandex.net/i?id=ff76dae987c14337b032de76d8f9f69b69192386-3139572-images-thumbs&n=13",status:"available"},
+{name:"HDD 2 TB",category:"HDD",price:18000,image:"https://avatars.mds.yandex.net/i?id=c90a5bdffbe0cc43f7dfb948431267910c0d11fd-5709938-images-thumbs&n=13",status:"sold"},
+{name:"HDD 4 TB",category:"HDD",price:35000,image:"https://www.idpkz.kz/upload/images/39665_78578_17.jpg",status:"order"},
+
+// SSD
+{name:"SSD 120 GB",category:"SSD",price:7000,image:"https://basket-46.wbbasket.ru/vol14199/part1419973/1419973685/images/big/1.webp?picsUpdate=0",status:"available"},
+{name:"SSD 240 GB",category:"SSD",price:10000,image:"https://avatars.mds.yandex.net/get-mpic/16033090/2a0000019bbbfdb8cca445d6ff9cf2312739/orig",status:"available"},
+{name:"SSD 480 GB",category:"SSD",price:16000,image:"https://st.aestatic.net/items-img-18/R/H/A/8/c58c41dac208a840fb0e77770d4b05d4.jpg_960x960.jpg",status:"available"},
+{name:"SSD 1 TB",category:"SSD",price:35000,image:"https://avelot.ru/upload/iblock/024/dro3o0ukk4u5g5i8r7eahoupljomwduj/ssd_nakopitel_1tb_basetech_a100_ssdbta1001tb_qlc550_450_mb_s_ssdbta1001tb_.jpg",status:"order"},
+
+// КАРТРИДЖИ
+{name:"HP 85A CE285A",category:"Картриджи",price:6500,image:"https://avatars.mds.yandex.net/i?id=59d4e9643d7506f241c6fbf466cc222a009e237e-13469218-images-thumbs&n=13",status:"available"},
+{name:"Canon 725",category:"Картриджи",price:7000,image:"https://avatars.mds.yandex.net/get-mpic/5205765/img_id1209434619833182106.png/orig",status:"available"},
+{name:"Samsung MLT-D111S",category:"Картриджи",price:7500,image:"https://avatars.mds.yandex.net/get-mpic/5221935/img_id6851590680663942528.jpeg/orig",status:"sold"},
+{name:"HP 106A W1106A",category:"Картриджи",price:8000,image:"https://ibwin.kz/image/cache/catalog/products/hp/3/9kzvgtmqcs-720x540.png",status:"order"},
+
+// КОРПУСА
+{name:"Корпус ATX",category:"Корпуса",price:18000,image:"https://avatars.mds.yandex.net/get-mpic/5283122/2a00000195c8ecebc8843bf03cb0e93f830e/orig",status:"available"},
+{name:"Корпус Mini Tower",category:"Корпуса",price:15000,image:"https://avatars.mds.yandex.net/i?id=2a5b9e254ad64f87bdc01243455ce606_l-3788053-images-thumbs&n=13",status:"available"},
+{name:"Корпус Gaming RGB",category:"Корпуса",price:35000,image:"https://avatars.mds.yandex.net/get-mpic/10495676/2a00000196530f259d7a82ca0f86a461236b/orig",status:"sold"},
+
+// МЫШКИ
+{name:"Мышь Optical Mouse CM-818",category:"Мышки",price:4500,image:"https://avatars.mds.yandex.net/i?id=03d6dc480ac63624fd594c8a7dbf97d90f78ed3a-4936065-images-thumbs&n=13",status:"available"},
+{name:"Мышка USB проводная",category:"Мышки",price:2500,image:"https://avatars.mds.yandex.net/i?id=b644be11e32dbaee8e3faf22a6efa82e_l-8183963-images-thumbs&n=13",status:"available"},
+{name:"Мышка Wireless 2.4G",category:"Мышки",price:4500,image:"https://avatars.mds.yandex.net/get-mpic/12222014/2a00000197679863c1b16d327de578f744d7/orig",status:"available"},
+{name:"Мышка Bluetooth",category:"Мышки",price:6500,image:"https://avatars.mds.yandex.net/i?id=abb1dfb9487365b80b51f62a0ce62964_l-5142981-images-thumbs&n=13",status:"order"},
+{name:"Мышка Gaming USB",category:"Мышки",price:8500,image:"https://avatars.mds.yandex.net/get-mpic/17022999/2a0000019b36b5aeee69f36c42309b4d6d9a/orig",status:"available"},
+
+// ОПЕРАТИВНАЯ ПАМЯТЬ
+{name:"DDR2 2 GB для ПК",category:"Оперативная память",price:3000,image:"https://avatars.mds.yandex.net/i?id=babf614183ae3845cc35a28e06c668b9_l-11543356-images-thumbs&n=13",status:"available"},
+{name:"DDR3 4 GB для ПК",category:"Оперативная память",price:4500,image:"https://avatars.mds.yandex.net/get-mpic/4954989/img_id8806813727838278527.jpeg/orig",status:"available"},
+{name:"DDR3 8 GB для ноутбука",category:"Оперативная память",price:6500,image:"https://avatars.mds.yandex.net/get-mpic/11450294/2a0000018b80f71bfd60496deb575dec1298/orig",status:"available"},
+{name:"DDR4 4 GB для ПК",category:"Оперативная память",price:5500,image:"https://avatars.mds.yandex.net/get-mpic/5272194/img_id2037771966573329605.jpeg/orig",status:"available"},
+{name:"DDR4 8 GB для ПК",category:"Оперативная память",price:8500,image:"https://avatars.mds.yandex.net/i?id=da6103a74f853da6a4f572c482edfe9c_l-9840106-images-thumbs&n=13",status:"available"},
+{name:"DDR4 12 GB для ноутбука",category:"Оперативная память",price:12000,image:"https://avatars.mds.yandex.net/get-mpic/4954989/img_id8806813727838278527.jpeg/orig",status:"sold"},
+{name:"DDR4 16 GB для ПК",category:"Оперативная память",price:16000,image:"https://avatars.mds.yandex.net/i?id=da6103a74f853da6a4f572c482edfe9c_l-9840106-images-thumbs&n=13",status:"order"}
+];
+
+function loadProducts(){
+try{
+const raw = localStorage.getItem(STORAGE_KEY);
+const parsed = raw ? JSON.parse(raw) : null;
+return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_PRODUCTS.slice();
+}catch(e){
+return DEFAULT_PRODUCTS.slice();
+}
+}
+
+let products = loadProducts();
+let currentCategory = "Все";
+let modalState = { index: -1, mode: "buy" };
+
+function saveProducts(){
+try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(products)); }catch(e){}
+renderProducts();
+populateWaSelect();
+}
+
+function saveOrderLog(entry){
+try{
+const list = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+list.unshift(entry);
+localStorage.setItem(ORDERS_KEY, JSON.stringify(list.slice(0, 50)));
+}catch(e){}
+}
+
+function statusText(s){
+if(s==="available")return "В наличии";
+if(s==="sold")return "Продано";
+return "Под заказ";
+}
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
+}
+
+function buildWaUrl(text){
+return `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(text)}`;
+}
+
+function openWaUrl(text){
+const url = buildWaUrl(text);
+const win = window.open(url, "_blank", "noopener,noreferrer");
+if(!win){
+window.location.href = url;
+}
+}
+
+function closeOverlays(except){
+if(except !== "modal") document.getElementById("orderModal").style.display = "none";
+if(except !== "wa") document.getElementById("waBox").style.display = "none";
+if(except !== "chat") document.getElementById("chat").style.display = "none";
+}
+
+function selectCategory(category){
+currentCategory = category;
+document.querySelectorAll("#categories button").forEach(btn=>{
+btn.classList.toggle("active", btn.dataset.cat === category);
+});
+document.getElementById("catalogTitle").textContent = category === "Все" ? "Все товары" : category;
+renderProducts();
+}
+
+function renderProducts(){
+const q = document.getElementById("search").value.trim().toLowerCase();
+const items = products
+.map((product, index) => ({ product, index }))
+.filter(({ product: p }) =>
+(currentCategory === "Все" || p.category === currentCategory) &&
+(`${p.name} ${p.category}`.toLowerCase().includes(q))
+);
+
+document.getElementById("products").innerHTML = items.length ? items.map(({ product: p, index: i })=>{
+const photoContent = p.image
+? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" onerror="this.outerHTML='<span class=\\'fallback-emoji\\'>📦</span>'">`
+: `<span class="fallback-emoji">${escapeHTML(p.emoji || "📦")}</span>`;
+
+const buyLabel = p.status === "sold" ? "Заказать под заказ" : "Заказать / Купить";
+
+return `
+<div class="product">
+<div>
+<div class="photo">${photoContent}</div>
+<div class="product-cat">${escapeHTML(p.category)}</div>
+<h3>${escapeHTML(p.name)}</h3>
+<div class="price">${Number(p.price).toLocaleString("ru-RU")} ₸</div>
+<div class="status ${p.status}">${statusText(p.status)}</div>
+</div>
+<div class="card-actions">
+<button type="button" class="btn-buy" data-action="buy" data-index="${i}">${buyLabel}</button>
+<button type="button" class="btn-wa-card" data-action="wa" data-index="${i}">В WhatsApp с вопросом</button>
+<button type="button" class="btn-info" data-action="chat" data-index="${i}">Чат-консультант</button>
+</div>
+</div>
+`;
+}).join("") : '<div class="empty">Товары не найдены</div>';
+
+document.getElementById("manage").innerHTML = products.map((p,i)=>`
+<div class="manage-item">
+<span><b>${escapeHTML(p.name)}</b> — ${Number(p.price).toLocaleString("ru-RU")} ₸</span>
+<div>
+<select class="manage-status" data-index="${i}" style="width:auto; display:inline-block; margin-right:5px">
+<option value="available" ${p.status==="available"?"selected":""}>В наличии</option>
+<option value="sold" ${p.status==="sold"?"selected":""}>Продано</option>
+<option value="order" ${p.status==="order"?"selected":""}>Под заказ</option>
+</select>
+<button type="button" class="manage-delete" data-index="${i}" style="background:#d33; border:0; color:white; border-radius:8px; cursor:pointer; padding:8px 12px">Удалить</button>
+</div>
+</div>
+`).join("");
+}
+
+function populateWaSelect(){
+const sel = document.getElementById("waProductSelect");
+const prev = sel.value;
+sel.innerHTML = `<option value="">Общий вопрос (оперативная память / другое)</option>` +
+products.map((p,i)=>`<option value="${i}">${escapeHTML(p.name)} — ${Number(p.price).toLocaleString("ru-RU")} ₸</option>`).join("");
+if(prev !== "" && Number(prev) < products.length) sel.value = prev;
+}
+
+function buildOrderMessage(){
+const p = products[modalState.index];
+if(!p) return "";
+const clientName = document.getElementById("orderClientName").value.trim();
+const clientPhone = document.getElementById("orderClientPhone").value.trim();
+const question = document.getElementById("orderQuestion").value.trim();
+
+const lines = [
+modalState.mode === "wa"
+? "Здравствуйте! Хочу задать вопрос по товару в SMARTPOINT:"
+: "Здравствуйте! Хочу заказать / купить товар в SMARTPOINT:",
+`• Товар: ${p.name}`,
+`• Категория: ${p.category}`,
+`• Цена: ${Number(p.price).toLocaleString("ru-RU")} ₸`,
+`• Статус: ${statusText(p.status)}`
+];
+if(clientName) lines.push(`• Имя: ${clientName}`);
+if(clientPhone) lines.push(`• Телефон клиента: ${clientPhone}`);
+if(question) lines.push(`• Вопрос/комментарий: ${question}`);
+return lines.join("\n");
+}
+
+function syncOrderDirectLink(){
+const link = document.getElementById("orderDirectWaLink");
+const text = buildOrderMessage();
+link.href = text ? buildWaUrl(text) : `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}`;
+}
+
+function openProductModal(index, mode){
+const p = products[index];
+if(!p) return;
+closeOverlays("modal");
+modalState = { index, mode };
+document.getElementById("orderModalTitle").textContent = mode === "wa"
+? "Вопрос по товару в WhatsApp"
+: (p.status === "sold" ? "Заказать под заказ" : "Заказать / Купить");
+document.getElementById("orderProductInfo").innerHTML = `
+<b>${escapeHTML(p.name)}</b><br>
+Цена: <b>${Number(p.price).toLocaleString("ru-RU")} ₸</b> • Статус: <b>${statusText(p.status)}</b>
+`;
+document.getElementById("orderQuestion").value = mode === "wa"
+? "Здравствуйте! Подскажите, пожалуйста, по этому товару."
+: "";
+document.getElementById("orderSavedNote").textContent = "";
+syncOrderDirectLink();
+document.getElementById("orderModal").style.display = "flex";
+}
+
+function submitOrderToWhatsApp(){
+const p = products[modalState.index];
+if(!p) return;
+const text = buildOrderMessage();
+saveOrderLog({
+time: new Date().toLocaleString("ru-RU"),
+mode: modalState.mode,
+product: p.name,
+price: p.price,
+name: document.getElementById("orderClientName").value.trim(),
+phone: document.getElementById("orderClientPhone").value.trim(),
+question: document.getElementById("orderQuestion").value.trim()
+});
+document.getElementById("orderSavedNote").textContent = "Заявка сохранена, открываем WhatsApp на " + DISPLAY_PHONE + "...";
+openWaUrl(text);
+}
+
+function buildFloatingWaMessage(){
+const selVal = document.getElementById("waProductSelect").value;
+const msg = document.getElementById("waMessage").value.trim();
+const lines = ["Здравствуйте! Пишу с сайта SMARTPOINT."];
+if(selVal !== "" && products[Number(selVal)]){
+const p = products[Number(selVal)];
+lines.push(`• Товар: ${p.name} (${Number(p.price).toLocaleString("ru-RU")} ₸, ${statusText(p.status)})`);
+}
+lines.push(msg || "Подскажите, пожалуйста, по наличию и цене.");
+return lines.join("\n");
+}
+
+function syncFloatingDirectLink(){
+const link = document.getElementById("floatingDirectWaLink");
+link.href = buildWaUrl(buildFloatingWaMessage());
+}
+
+function addMessage(text,type){
+const m = document.createElement("div");
+m.className = "msg " + type;
+m.textContent = text;
+const box = document.getElementById("messages");
+box.appendChild(m);
+box.scrollTop = box.scrollHeight;
+}
+
+function formatProductAnswer(p){
+const price = Number(p.price).toLocaleString("ru-RU") + " ₸";
+if(p.status === "available"){
+return `✅ Да! ${p.name} есть в наличии.\n\nЦена: ${price}\n\nНажмите «Заказать / Купить» или напишите в WhatsApp: ${DISPLAY_PHONE}`;
+}
+if(p.status === "sold"){
+return `❌ К сожалению, ${p.name} уже продан.\n\nМожем привезти под заказ. Цена: ${price}\n\nWhatsApp менеджера: ${DISPLAY_PHONE}`;
+}
+return `📦 ${p.name} доступен под заказ.\n\nЦена: ${price}\n\nWhatsApp менеджера: ${DISPLAY_PHONE}`;
+}
+
+function answerQuery(query){
+const q = query.toLowerCase();
+if(/привет|здравств|добрый день/.test(q)){
+return "Здравствуйте! 👋 Добро пожаловать в SMARTPOINT!\nКакой товар вас интересует?";
+}
+if(/каталог|ассортимент|все товары/.test(q)){
+return "Наш каталог:\n\n" + products.map(p=>
+`${p.name} — ${Number(p.price).toLocaleString("ru-RU")} ₸ — ${statusText(p.status)}`
+).join("\n");
+}
+const exact = products.find(p => q.includes(p.name.toLowerCase()));
+if(exact) return formatProductAnswer(exact);
+
+const words = q.split(/[\s,?.!]+/).filter(w => w.length >= 3);
+const matches = products.filter(p => words.some(w => p.name.toLowerCase().includes(w)));
+if(matches.length === 1) return formatProductAnswer(matches[0]);
+
+const categoryMatch = ["принтер","ноутбук","моноблок","картридж","мышк","корпус","hdd","ssd","ddr","оперативн","монитор"];
+const cat = categoryMatch.find(w => q.includes(w));
+if(cat){
+const list = products.filter(p =>
+p.category.toLowerCase().includes(cat) ||
+(cat === "оперативн" && p.category === "Оперативная память")
+);
+if(list.length){
+return "Вот товары из нашего каталога:\n\n" + list.map(p=>
+`${p.name} — ${Number(p.price).toLocaleString("ru-RU")} ₸ (${statusText(p.status)})`
+).join("\n");
+}
+}
+return `Не удалось найти товар в каталоге.\n\nНапишите менеджеру SMARTPOINT в WhatsApp: ${DISPLAY_PHONE}`;
+}
+
+function sendChatMessage(){
+const input = document.getElementById("question");
+const q = input.value.trim();
+if(!q) return;
+addMessage(q, "user");
+input.value = "";
+setTimeout(()=>addMessage(answerQuery(q), "bot"), 200);
+}
+
+function openChatForProduct(index){
+const p = products[index];
+if(!p) return;
+closeOverlays("chat");
+document.getElementById("chat").style.display = "block";
+addMessage(p.name, "user");
+setTimeout(()=>addMessage(formatProductAnswer(p), "bot"), 150);
+}
+
+// События
+document.getElementById("categories").addEventListener("click", e=>{
+const btn = e.target.closest("button[data-cat]");
+if(btn) selectCategory(btn.dataset.cat);
+});
+
+document.getElementById("search").addEventListener("input", renderProducts);
+
+document.getElementById("products").addEventListener("click", e=>{
+const btn = e.target.closest("button[data-action]");
+if(!btn) return;
+const index = Number(btn.dataset.index);
+const action = btn.dataset.action;
+if(action === "buy") openProductModal(index, "buy");
+if(action === "wa") openProductModal(index, "wa");
+if(action === "chat") openChatForProduct(index);
+});
+
+document.getElementById("manage").addEventListener("change", e=>{
+const sel = e.target.closest("select.manage-status");
+if(!sel) return;
+const i = Number(sel.dataset.index);
+if(products[i]){ products[i].status = sel.value; saveProducts(); }
+});
+
+document.getElementById("manage").addEventListener("click", e=>{
+const btn = e.target.closest("button.manage-delete");
+if(!btn) return;
+const i = Number(btn.dataset.index);
+if(products[i] && confirm("Удалить товар?")){ products.splice(i, 1); saveProducts(); }
+});
+
+document.getElementById("addProductBtn").addEventListener("click", ()=>{
+const name = document.getElementById("name").value.trim();
+const price = Number(document.getElementById("price").value);
+const category = document.getElementById("category").value;
+const imgVal = document.getElementById("img_url").value.trim();
+const status = document.getElementById("status").value;
+
+if(!name || !Number.isFinite(price) || price <= 0){
+alert("Введите название товара и правильную цену");
+return;
+}
+const item = { name, price, category, status };
+if(imgVal.includes("/") || imgVal.includes(".") || imgVal.length > 3) item.image = imgVal;
+else item.emoji = imgVal || "📦";
+
+products.push(item);
+saveProducts();
+document.getElementById("name").value = "";
+document.getElementById("price").value = "";
+document.getElementById("img_url").value = "";
+alert("Товар добавлен!");
+});
+
+["orderClientName","orderClientPhone","orderQuestion"].forEach(id=>{
+document.getElementById(id).addEventListener("input", syncOrderDirectLink);
+});
+document.getElementById("submitOrderWaBtn").addEventListener("click", submitOrderToWhatsApp);
+document.getElementById("closeOrderModalBtn").addEventListener("click", ()=>closeOverlays());
+document.getElementById("orderModal").addEventListener("click", e=>{
+if(e.target === e.currentTarget) closeOverlays();
+});
+
+document.getElementById("waButton").addEventListener("click", ()=>{
+const box = document.getElementById("waBox");
+const open = box.style.display === "block";
+closeOverlays(open ? null : "wa");
+box.style.display = open ? "none" : "block";
+syncFloatingDirectLink();
+});
+document.getElementById("closeWaBoxBtn").addEventListener("click", ()=>closeOverlays());
+document.getElementById("waProductSelect").addEventListener("change", syncFloatingDirectLink);
+document.getElementById("waMessage").addEventListener("input", syncFloatingDirectLink);
+document.getElementById("sendFloatingWaBtn").addEventListener("click", ()=>{
+const text = buildFloatingWaMessage();
+saveOrderLog({ time: new Date().toLocaleString("ru-RU"), mode: "wa-box", text });
+openWaUrl(text);
+});
+
+document.getElementById("chatButton").addEventListener("click", ()=>{
+const chat = document.getElementById("chat");
+const open = chat.style.display === "block";
+closeOverlays(open ? null : "chat");
+chat.style.display = open ? "none" : "block";
+});
+document.getElementById("closeChatBtn").addEventListener("click", ()=>closeOverlays());
+document.getElementById("sendChatBtn").addEventListener("click", sendChatMessage);
+document.getElementById("question").addEventListener("keydown", e=>{
+if(e.key === "Enter") sendChatMessage();
+});
+
+document.addEventListener("keydown", e=>{
+if(e.key === "Escape") closeOverlays();
+});
+
+renderProducts();
+populateWaSelect();
+syncFloatingDirectLink();
+</script>
+</body>
+</html>
